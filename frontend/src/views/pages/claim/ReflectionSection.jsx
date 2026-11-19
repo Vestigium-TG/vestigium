@@ -16,6 +16,7 @@ function ReflectionSection({
 
 	async function handleSubmit(event) {
 		event.preventDefault();
+
 		const reflectionText = text.trim();
 
 		if (!reflectionText) {
@@ -24,19 +25,22 @@ function ReflectionSection({
 		}
 
 		setFormError("");
+
 		const created = await onRegister(reflectionText);
+
 		if (created) {
 			setText("");
 		}
 	}
 
 	if (loading) {
-		return <div className="stage-empty">Carregando reflexão...</div>;
+		return <div className="stage-empty">Carregando reflexões...</div>;
 	}
 
 	return (
 		<div className="stage-block">
-			{reflections.length > 0 ? (
+			{/* Reflexões já cadastradas */}
+			{reflections.length > 0 && (
 				<div className="stage-list">
 					{reflections.map((reflection) => (
 						<article
@@ -44,7 +48,8 @@ function ReflectionSection({
 							key={reflection.id}
 						>
 							<div className="stage-result-top">
-								<strong>Sua reflexão</strong>
+								<strong>Sua reflexão!</strong>
+
 								{showDelete && (
 									<button
 										type="button"
@@ -55,43 +60,53 @@ function ReflectionSection({
 											reflection.id
 										}
 									>
-										{deletingReflectionId ===
-										reflection.id
+										{deletingReflectionId === reflection.id
 											? "Removendo..."
 											: "Remover"}
 									</button>
 								)}
 							</div>
-							<p className="stage-excerpt">{reflection.text}</p>
+
+							<p className="stage-excerpt">
+								{reflection.text}
+							</p>
 						</article>
 					))}
 				</div>
-			) : (
-				<form className="stage-card stage-manual" onSubmit={handleSubmit}>
-					<strong>Sua reflexão</strong>
-					<textarea
-						className="stage-input"
-						value={text}
-						onChange={(event) => setText(event.target.value)}
-						placeholder="Escreva sua análise a partir das evidências reunidas..."
-						aria-label="Texto da reflexão"
-						rows={5}
-						disabled={saving}
-					/>
-					<div className="stage-actions">
-						<button
-							type="submit"
-							className="stage-button stage-button-primary"
-							disabled={saving || !text.trim()}
-						>
-							{saving ? "Adicionando..." : "+ Adicionar"}
-						</button>
-					</div>
-				</form>
 			)}
 
+			{/* Formulário sempre disponível */}
+			<form
+				className="stage-card stage-manual"
+				onSubmit={handleSubmit}
+			>
+				<strong>Adicionar reflexão</strong>
+
+				<textarea
+					className="stage-input"
+					value={text}
+					onChange={(event) => setText(event.target.value)}
+					placeholder="Escreva sua análise a partir das evidências reunidas..."
+					aria-label="Texto da reflexão"
+					rows={5}
+					disabled={false}
+				/>
+
+				<div className="stage-actions">
+					<button
+						type="submit"
+						className="stage-button stage-button-primary"
+						disabled={saving || !text.trim()}
+					>
+						{saving ? "Adicionando..." : "+ Adicionar reflexão"}
+					</button>
+				</div>
+			</form>
+
 			{(formError || error) && (
-				<div className="stage-error">{formError || error}</div>
+				<div className="stage-error">
+					{formError || error}
+				</div>
 			)}
 		</div>
 	);

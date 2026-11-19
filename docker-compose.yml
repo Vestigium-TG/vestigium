@@ -2,6 +2,7 @@ services:
   database:
     image: docker.io/vinilmt/vestigium_database:latest
     # build: ./database
+    pull_policy: always
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -14,6 +15,7 @@ services:
   backend:
     image: docker.io/vinilmt/vestigium_backend:latest
     # build: ./backend
+    pull_policy: always
     environment:
       DATABASE_URL: postgresql://postgres:postgres@database:5432/vestigium
     env_file:
@@ -26,6 +28,7 @@ services:
   frontend:
     image: docker.io/vinilmt/vestigium_frontend:latest
     # build: ./frontend
+    pull_policy: always
     environment:
       API_URL: http://localhost:8000
     ports:
