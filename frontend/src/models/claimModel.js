@@ -1,6 +1,6 @@
 import api from "./api";
 
-// UC08 — Generate guiding questions
+// UC08 — Gerar perguntas orientadoras
 async function listQuestions(claimId) {
 	const response = await api.get(`/claims/${claimId}/questions`);
 
@@ -13,11 +13,11 @@ async function generateQuestions(claimId) {
 	return response.data;
 }
 
-// UC09 — Search sources
+// UC09 — Pesquisar fontes
 async function generateSearchQueries(claimId) {
 	const response = await api.post(`/claims/${claimId}/search-queries`);
 
-	// The backend returns { claim_id, queries }.
+	// O backend retorna { claim_id, queries }.
 	return response.data.queries ?? [];
 }
 
@@ -27,11 +27,11 @@ async function searchSources(claimId, query) {
 		query ? { query } : undefined,
 	);
 
-	// The backend returns { message, results }.
+	// O backend retorna { message, results }.
 	return response.data.results ?? [];
 }
 
-// UC10: Register Evidence
+// UC10: Registrar evidência
 async function listEvidences(claimId) {
 	const response = await api.get(`/claims/${claimId}/evidences`);
 
@@ -53,7 +53,7 @@ async function deleteEvidence(evidenceId) {
 	return response.data;
 }
 
-// UC11: Register Reflection
+// UC11: Registrar reflexão
 async function listReflections(claimId) {
 	const response = await api.get(`/claims/${claimId}/reflection`);
 

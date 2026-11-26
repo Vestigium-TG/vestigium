@@ -3,9 +3,9 @@ import useSourceSearchController from "../../../controllers/useSourceSearchContr
 import { getDomain } from "../../../utils/formatters";
 import "./stages.css";
 
-// UC09 — Search sources.
-// Props: claimId, sources (already registered), onSelect(source) -> Promise
-// `key={claimId}` in the parent resets state when changing claims.
+// UC09 — Pesquisar fontes.
+// Props: claimId, sources (já registradas), onSelect(source) -> Promise
+// `key={claimId}` no componente pai redefine o estado ao trocar de afirmação.
 function SourceSearch({ claimId, sources, onSelect }) {
 	const {
 		queries,
@@ -31,7 +31,7 @@ function SourceSearch({ claimId, sources, onSelect }) {
 		<div className="stage-block">
 			{error && <div className="stage-error">{error}</div>}
 
-			{/* Search suggestions (RF12) */}
+			{/* Sugestões de pesquisa (RF12) */}
 			<div className="stage-card">
 				<div className="stage-card-top">
 					<span className="stage-ai">
@@ -91,7 +91,7 @@ function SourceSearch({ claimId, sources, onSelect }) {
 				</div>
 			</div>
 
-			{/* Results (step 4) */}
+			{/* Resultados (etapa 4) */}
 			{searching ? (
 				<div className="stage-empty">
 					<div className="stage-spinner" />
@@ -167,7 +167,7 @@ function SourceSearch({ claimId, sources, onSelect }) {
 				</div>
 			) : null}
 
-			{/* Add a source manually */}
+			{/* Adicionar uma fonte manualmente */}
 			<form className="stage-card stage-manual" onSubmit={addManual}>
 				<strong>Adicionar fonte manualmente</strong>
 				<div className="stage-manual-fields">

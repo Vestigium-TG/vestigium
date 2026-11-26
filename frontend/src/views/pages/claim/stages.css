@@ -1,4 +1,4 @@
-/* Estilos compartilhados pelas stages da tela da afirmação (UC08 e UC09). */
+/* Estilos compartilhados pelas etapas da tela da afirmação (UC08 e UC09). */
 
 .stage-block,
 .stage-list,
@@ -157,7 +157,7 @@
 	cursor: not-allowed;
 }
 
-/* Resultados e sources */
+/* Resultados e fontes */
 .stage-result-top {
 	display: flex;
 	align-items: flex-start;
@@ -233,7 +233,7 @@
 	font-weight: 700;
 }
 
-/* Adicionar source manualmente */
+/* Adicionar fonte manualmente */
 .stage-manual {
 	display: grid;
 	gap: 12px;

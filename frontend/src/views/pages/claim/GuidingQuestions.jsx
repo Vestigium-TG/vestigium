@@ -1,8 +1,8 @@
 import useQuestionsController from "../../../controllers/useQuestionsController";
 import "./stages.css";
 
-// UC08 — Generate guiding questions.
-// `key={claimId}` in the parent resets state when changing claims.
+// UC08 — Gerar perguntas orientadoras.
+// `key={claimId}` no componente pai redefine o estado ao trocar de afirmação.
 function GuidingQuestions({ claimId }) {
 	const { questions, loading, generating, error, generate } =
 		useQuestionsController(claimId);

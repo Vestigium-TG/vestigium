@@ -19,10 +19,10 @@ def check_investigation_ownership(
     result = cursor.fetchone()
 
     if result is None:
-        raise HTTPException(status_code=404, detail="Investigation not found")
+        raise HTTPException(status_code=404, detail="Investigação não encontrada")
 
     if str(result[0]) != user_id:
-        raise HTTPException(status_code=403, detail="Access denied")
+        raise HTTPException(status_code=403, detail="Acesso negado")
 
 
 def get_claim_with_ownership(cursor, claim_id: uuid.UUID, user_id: str) -> dict:
@@ -40,10 +40,10 @@ def get_claim_with_ownership(cursor, claim_id: uuid.UUID, user_id: str) -> dict:
     result = cursor.fetchone()
 
     if result is None:
-        raise HTTPException(status_code=404, detail="Claim not found")
+        raise HTTPException(status_code=404, detail="Afirmação não encontrada")
 
     if str(result[6]) != user_id:
-        raise HTTPException(status_code=403, detail="Access denied")
+        raise HTTPException(status_code=403, detail="Acesso negado")
 
     return {
         "id": str(result[0]),
@@ -61,9 +61,11 @@ def generate_and_persist_questions(
     try:
         question_texts = generate_questions(claim_text)
     except GeminiEmptyResponseError:
-        raise HTTPException(status_code=422, detail="No questions generated")
+        raise HTTPException(status_code=422, detail="Nenhuma pergunta gerada")
     except GeminiUnavailableError:
-        raise HTTPException(status_code=503, detail="AI service currently unavailable")
+        raise HTTPException(
+            status_code=503, detail="Serviço de IA indisponível no momento"
+        )
 
     now = current_timestamp()
     created_questions = []

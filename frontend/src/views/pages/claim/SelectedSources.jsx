@@ -1,7 +1,7 @@
 import { getDomain } from "../../../utils/formatters";
 import "./stages.css";
 
-// Sources chosen by the investigator (RN07). They apply to the whole investigation.
+// Fontes escolhidas pelo investigador (RN07). Valem para toda a investigação.
 function SelectedSources({ sources, loading, error }) {
 	if (loading) {
 		return <div className="stage-empty">Carregando fontes...</div>;

@@ -14,7 +14,7 @@ def expect(response, status=200):
 
 
 def ai_call(response):
-    # RNF14: an unavailable/rate-limited Gemini answers 503, which is not a backend bug.
+    # RNF14: um Gemini indisponível ou com limite excedido responde 503, o que não é um bug do backend.
     if response.status_code == 503:
         pytest.skip(f"Gemini unavailable during the e2e run: {response.text}")
     return expect(response)
@@ -35,7 +35,7 @@ def test_full_flow_without_ai(http, user, db):
     )["id"]
     assert investigation in [i["id"] for i in expect(http.get("/investigations", headers=h))]
 
-    # Claims normally come from Gemini (UC04); inserted directly so this flow needs no AI.
+    # As afirmações normalmente vêm do Gemini (UC04); inseridas diretamente para que este fluxo não precise de IA.
     claim = str(uuid.uuid4())
     db.execute(
         "INSERT INTO claims (id, investigation_id, text, created_at) VALUES (%s, %s, %s, %s)",
@@ -114,7 +114,7 @@ def test_full_flow_with_real_gemini(http, user, gemini_api_key):
 
     search = ai_call(http.post(f"/claims/{claim}/search", json={"query": queries[0]}, headers=h))
     assert isinstance(search["results"], list)
-    # RN007: nothing is persisted until the user picks a source.
+    # RN007: nada é persistido até o usuário escolher uma fonte.
     assert expect(http.get(f"/investigations/{investigation}/sources", headers=h)) == []
     picked = search["results"][0] if search["results"] else {
         "title": "Torre Eiffel - Wikipédia",
@@ -143,9 +143,9 @@ def test_full_flow_with_real_gemini(http, user, gemini_api_key):
     assert set(review) == {"claim_id", "gaps", "contradictions", "complements"}
     for category in ("gaps", "contradictions", "complements"):
         for item in review[category]:
-            # RN012: every item cites the registered evidence or source.
+            # RN012: cada item cita a evidência ou a fonte registrada.
             assert item["evidence_id"] == evidence["id"] or item["source_id"] == source["id"]
-            # RN011: no truth verdict.
+            # RN011: nenhum veredito de verdade/falsidade.
             assert not VERDICT_PATTERN.search(item["text"])
 
     expect(http.post(f"/claims/{claim}/reflection", json={"text": "Reflexão"}, headers=h))

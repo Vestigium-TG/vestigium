@@ -17,12 +17,12 @@ from services.database_service import (
     get_claim_with_ownership,
 )
 
-# Two routers: claim-level endpoints live under /claims, while the endpoint that
-# creates claims for an investigation lives under /investigations/{id}/claims.
+# Dois roteadores: os endpoints da afirmação ficam sob /claims, enquanto o endpoint
+# que cria afirmações para uma investigação fica sob /investigations/{id}/claims.
 router_claims = APIRouter(prefix="/claims", tags=["claims"])
 router_investigations = APIRouter(prefix="/investigations", tags=["claims"])
 
-AI_UNAVAILABLE_DETAIL = "AI service currently unavailable"
+AI_UNAVAILABLE_DETAIL = "Serviço de IA indisponível no momento"
 
 
 @router_investigations.post("/{investigation_id}/claims")
@@ -39,11 +39,11 @@ def create_claims(
     if not result:
         cursor.close()
         conn.close()
-        raise HTTPException(status_code=404, detail="Investigation not found")
+        raise HTTPException(status_code=404, detail="Investigação não encontrada")
     if str(result[0]) != user_id:
         cursor.close()
         conn.close()
-        raise HTTPException(status_code=403, detail="Access denied")
+        raise HTTPException(status_code=403, detail="Acesso negado")
 
     try:
         claim_texts = identify_claims(result[1])
@@ -150,7 +150,9 @@ def generate_claim_queries(
     try:
         queries = generate_search_queries(claim["text"])
     except GeminiEmptyResponseError:
-        raise HTTPException(status_code=422, detail="No search queries generated")
+        raise HTTPException(
+            status_code=422, detail="Nenhuma sugestão de pesquisa gerada"
+        )
     except GeminiUnavailableError:
         raise HTTPException(status_code=503, detail=AI_UNAVAILABLE_DETAIL)
     return {"claim_id": claim["id"], "queries": queries}

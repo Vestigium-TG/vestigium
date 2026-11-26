@@ -10,6 +10,7 @@ def connect_db():
 
 
 def current_timestamp() -> datetime:
-    # Columns are TIMESTAMP without time zone: store São Paulo local time as a naive
-    # value, otherwise Postgres converts aware datetimes to the server zone (UTC).
+    # As colunas são TIMESTAMP sem fuso horário: armazene a hora local de São Paulo
+    # como valor ingênuo; caso contrário, o Postgres converte datetimes conscientes
+    # para o fuso do servidor (UTC).
     return datetime.now(tz=ZoneInfo("America/Sao_Paulo")).replace(tzinfo=None)

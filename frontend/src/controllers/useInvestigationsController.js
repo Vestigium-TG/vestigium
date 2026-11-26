@@ -8,7 +8,7 @@ function errorMessage(requestError) {
 	);
 }
 
-// Loads the user's investigations (feeds the sidebar).
+// Carrega as investigações do usuário (alimenta a barra lateral).
 export default function useInvestigationsController() {
 	const [investigations, setInvestigations] = useState([]);
 	const [loading, setLoading] = useState(true);

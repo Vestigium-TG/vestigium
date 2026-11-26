@@ -1,4 +1,4 @@
-// Shared formatters and display helpers for investigation screens.
+// Formatadores compartilhados e auxiliares de exibição para as telas de investigação.
 
 export function formatDate(value) {
 	if (!value) {
@@ -37,7 +37,7 @@ export function formatStatus(status) {
 	}
 }
 
-// Maps legacy/backend status values to the CSS class suffix.
+// Mapeia valores de status legados/do backend para o sufixo da classe CSS.
 export function statusClass(status) {
 	switch (status) {
 		case "em_andamento":
@@ -53,7 +53,7 @@ export function statusClass(status) {
 	}
 }
 
-// Human-readable domain for a URL ("https://www.site.com/a" -> "site.com").
+// Domínio legível de uma URL ("https://www.site.com/a" -> "site.com").
 export function getDomain(url) {
 	try {
 		return new URL(url).hostname.replace(/^www\./, "");

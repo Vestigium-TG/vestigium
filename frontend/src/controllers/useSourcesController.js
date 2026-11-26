@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import sourceModel from "../models/sourceModel";
 
-// Sources registered in the investigation (shared by all its claims).
+// Fontes registradas na investigação (compartilhadas por todas as suas afirmações).
 export default function useSourcesController(investigationId) {
 	const [sources, setSources] = useState([]);
 	const [loading, setLoading] = useState(true);
@@ -40,8 +40,8 @@ export default function useSourcesController(investigationId) {
 		};
 	}, [investigationId]);
 
-	// RN07: only the source chosen by the investigator enters the investigation.
-	// Rethrows API errors so the caller can display the message.
+	// RN07: apenas a fonte escolhida pelo investigador entra na investigação.
+	// Repassa os erros da API para que o chamador possa exibir a mensagem.
 	const register = useCallback(
 		async (source) => {
 			const existing = sources.find((item) => item.url === source.url);

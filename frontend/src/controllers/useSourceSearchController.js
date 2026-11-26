@@ -11,7 +11,7 @@ function messageFromError(error, fallback) {
 	return detail || fallback;
 }
 
-// The backend may name result fields differently; normalize them here.
+// O backend pode nomear os campos de resultado de forma diferente; normalize-os aqui.
 function normalizeResult(item) {
 	return {
 		url: item.url ?? item.link ?? "",
@@ -24,9 +24,9 @@ function queryText(item) {
 	return typeof item === "string" ? item : (item.text ?? item.query ?? "");
 }
 
-// UC09 — Search sources.
-// Props: claimId, sources (already registered), onSelect(source) -> Promise
-// Use `key={claimId}` in the parent to reset state when changing claims.
+// UC09 — Pesquisar fontes.
+// Props: claimId, sources (já registradas), onSelect(source) -> Promise
+// Use `key={claimId}` no componente pai para redefinir o estado ao trocar de afirmação.
 export default function useSourceSearchController({
 	claimId,
 	sources,

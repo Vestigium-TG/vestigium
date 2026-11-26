@@ -47,29 +47,24 @@ function ReflectionSection({
 							className="stage-card stage-result"
 							key={reflection.id}
 						>
-							<div className="stage-result-top">
-								<strong>Sua reflexão!</strong>
+							<p className="stage-excerpt">
+								{reflection.text}
+							</p>
 
-								{showDelete && (
+							{showDelete && (
+								<div className="stage-actions">
 									<button
 										type="button"
 										className="stage-button"
 										onClick={() => onDelete(reflection.id)}
-										disabled={
-											deletingReflectionId ===
-											reflection.id
-										}
+										disabled={deletingReflectionId === reflection.id}
 									>
 										{deletingReflectionId === reflection.id
 											? "Removendo..."
 											: "Remover"}
 									</button>
-								)}
-							</div>
-
-							<p className="stage-excerpt">
-								{reflection.text}
-							</p>
+								</div>
+							)}
 						</article>
 					))}
 				</div>
@@ -89,7 +84,7 @@ function ReflectionSection({
 					placeholder="Escreva sua análise a partir das evidências reunidas..."
 					aria-label="Texto da reflexão"
 					rows={5}
-					disabled={false}
+					disabled={saving}
 				/>
 
 				<div className="stage-actions">

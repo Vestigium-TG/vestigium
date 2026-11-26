@@ -18,7 +18,7 @@ def test_get_missing_conclusion_is_not_found(client, auth, investigation):
 
 
 def test_conclusion_requires_a_reflection(client, auth, investigation, claim):
-    # RN006: the user must have analyzed the claims before concluding.
+    # RN006: o usuário deve ter analisado as afirmações antes de concluir.
     path = f"/investigations/{investigation}/conclusion"
     assert client.put(path, json={"text": "conclusão"}, headers=auth).status_code == 422
     assert client.get(path, headers=auth).status_code == 404
@@ -45,7 +45,7 @@ def test_create_then_update_conclusion(client, auth, investigation, reflection):
     assert investigation_body["status"] == "concluida"
 
     updated = client.put(path, json={"text": "segunda"}, headers=auth).json()
-    # 1:1 upsert: same row, created_at preserved, updated_at moves forward.
+    # Upsert 1:1: mesma linha, created_at preservado e updated_at avançado.
     assert updated["id"] == created["id"]
     assert updated["created_at"] == created["created_at"]
     assert updated["updated_at"] > created["updated_at"]

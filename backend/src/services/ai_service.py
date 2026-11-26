@@ -6,10 +6,11 @@ from google import genai
 from google.genai import errors as genai_errors
 
 MODEL_NAME = "gemini-2.5-flash"
-# Caps each source's content in the review prompt so large pages don't exceed the token limit (RNF13).
+# Limita o conteúdo de cada fonte no prompt da análise para que páginas grandes
+# não excedam o limite de tokens (RNF13).
 MAX_SOURCE_CONTENT_CHARS = 2000
 REVIEW_CATEGORIES = ("gaps", "contradictions", "complements")
-# Items phrased as a truth verdict are discarded (RN11).
+# Itens formulados como veredito de verdade/falsidade são descartados (RN11).
 VERDICT_PATTERN = re.compile(
     r"\b(verdadeir[oa]s?|fals[oa]s?|true|false|fake|mentira|veredito|verdict)\b",
     re.IGNORECASE,
@@ -30,7 +31,7 @@ def _get_client() -> genai.Client:
     if _client is None:
         api_key = os.getenv("GEMINI_API_KEY")
         if not api_key:
-            raise GeminiUnavailableError("GEMINI_API_KEY is not configured")
+            raise GeminiUnavailableError("GEMINI_API_KEY não está configurada")
         _client = genai.Client(api_key=api_key)
     return _client
 
@@ -53,22 +54,24 @@ def _generate_json(prompt: str, schema: dict):
 
     text = (response.text or "").strip()
     if not text:
-        raise GeminiEmptyResponseError("Gemini returned an empty response")
+        raise GeminiEmptyResponseError("O Gemini retornou uma resposta vazia")
 
     try:
         return json.loads(text)
     except json.JSONDecodeError as error:
-        raise GeminiEmptyResponseError("Gemini returned invalid JSON format") from error
+        raise GeminiEmptyResponseError(
+            "O Gemini retornou um formato JSON inválido"
+        ) from error
 
 
 def _generate_json_list(prompt: str) -> list[str]:
     items = _generate_json(prompt, {"type": "ARRAY", "items": {"type": "STRING"}})
     if not isinstance(items, list):
-        raise GeminiEmptyResponseError("Gemini returned invalid JSON format")
+        raise GeminiEmptyResponseError("O Gemini retornou um formato JSON inválido")
 
     items = [item.strip() for item in items if isinstance(item, str) and item.strip()]
     if not items:
-        raise GeminiEmptyResponseError("Gemini returned no valid items")
+        raise GeminiEmptyResponseError("O Gemini não retornou itens válidos")
 
     return items
 
@@ -209,7 +212,7 @@ def review_claim(
         },
     )
     if not isinstance(data, dict):
-        raise GeminiEmptyResponseError("Gemini returned invalid JSON format")
+        raise GeminiEmptyResponseError("O Gemini retornou um formato JSON inválido")
 
     evidence_ids = {ev["id"] for ev in evidences}
     source_ids = {src["id"] for src in sources}
@@ -224,7 +227,7 @@ def review_claim(
             source_id = item.get("source_id")
             evidence_id = evidence_id if evidence_id in evidence_ids else None
             source_id = source_id if source_id in source_ids else None
-            # Items without a valid citation (RN12) or with a verdict (RN11) are dropped.
+            # Itens sem uma citação válida (RN12) ou com veredito (RN11) são descartados.
             if not text or (evidence_id is None and source_id is None):
                 continue
             if VERDICT_PATTERN.search(text):

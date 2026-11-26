@@ -8,7 +8,7 @@ os.environ.setdefault(
     "DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/vestigium"
 )
 
-# Every user created by the tests uses this domain, so the data can be removed afterwards.
+# Todos os usuários criados pelos testes usam este domínio para que os dados possam ser removidos depois.
 TEST_EMAIL_DOMAIN = "vestigium-pytest.com"
 
 
@@ -31,7 +31,7 @@ DATABASE_AVAILABLE = _database_available()
 def pytest_collection_modifyitems(config, items):
     if DATABASE_AVAILABLE:
         return
-    skip = pytest.mark.skip(reason="PostgreSQL unavailable at DATABASE_URL")
+    skip = pytest.mark.skip(reason="PostgreSQL indisponível em DATABASE_URL")
     for item in items:
         if "integration" in item.keywords or "e2e" in item.keywords:
             item.add_marker(skip)

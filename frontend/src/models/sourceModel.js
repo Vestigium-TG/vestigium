@@ -16,7 +16,7 @@ async function register(investigationId, source) {
 		},
 	);
 
-	// The backend returns the list of created sources.
+	// O backend retorna a lista de fontes criadas.
 	return response.data[0];
 }
 

@@ -15,7 +15,7 @@ from services.database_service import get_claim_with_ownership
 router = APIRouter(prefix="/claims", tags=["reflections"])
 router_reflection = APIRouter(prefix="/reflection", tags=["reflections"])
 
-AI_UNAVAILABLE_DETAIL = "AI service currently unavailable"
+AI_UNAVAILABLE_DETAIL = "Serviço de IA indisponível no momento"
 
 
 @router.get("/{claim_id}/reflection")
@@ -52,7 +52,7 @@ def register_reflection(
     user_id: str = Depends(get_current_user_id),
 ):
     if not data.text.strip():
-        raise HTTPException(status_code=422, detail="text cannot be empty")
+        raise HTTPException(status_code=422, detail="text não pode estar vazio")
 
     conn = connect_db()
     cursor = conn.cursor()
@@ -122,12 +122,13 @@ def review_claim_analysis(
 
     if not evidences and not sources:
         raise HTTPException(
-            status_code=422, detail="No evidences or sources registered to review"
+            status_code=422,
+            detail="Nenhuma evidência ou fonte registrada para análise",
         )
     try:
         review = review_claim(claim["text"], evidences, sources)
     except GeminiEmptyResponseError:
-        raise HTTPException(status_code=422, detail="No review generated")
+        raise HTTPException(status_code=422, detail="Nenhuma análise gerada")
     except GeminiUnavailableError:
         raise HTTPException(status_code=503, detail=AI_UNAVAILABLE_DETAIL)
     return {"claim_id": claim["id"], **review}
@@ -145,7 +146,7 @@ def delete_reflection(
         )
         result = cursor.fetchone()
         if not result:
-            raise HTTPException(status_code=404, detail="Reflection not found")
+            raise HTTPException(status_code=404, detail="Reflexão não encontrada")
         get_claim_with_ownership(cursor, result[0], user_id)
 
         cursor.execute("DELETE FROM reflections WHERE id = %s", (str(reflection_id),))

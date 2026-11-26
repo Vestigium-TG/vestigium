@@ -1,4 +1,4 @@
-// Generic stroke SVG icon used across screens.
+// Ícone SVG genérico de traço usado em todas as telas.
 function Icon({ children, size = 16, className = "" }) {
 	return (
 		<svg
@@ -18,7 +18,7 @@ function Icon({ children, size = 16, className = "" }) {
 	);
 }
 
-// "Spark" icon that identifies content generated/suggested by AI.
+// Ícone de "faísca" que identifica conteúdo gerado/sugerido pela IA.
 export function SparkIcon({ size = 14, className = "" }) {
 	return (
 		<svg

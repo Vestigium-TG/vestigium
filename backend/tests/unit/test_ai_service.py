@@ -44,7 +44,7 @@ def support(text, indices):
     )
 
 
-# --- client -----------------------------------------------------------------
+# --- cliente ----------------------------------------------------------------
 
 
 def test_get_client_without_api_key_is_unavailable(monkeypatch):
@@ -54,7 +54,7 @@ def test_get_client_without_api_key_is_unavailable(monkeypatch):
         ai._get_client()
 
 
-# --- JSON list generation ---------------------------------------------------
+# --- geração de lista JSON --------------------------------------------------
 
 
 def test_generate_json_list_strips_and_filters_items(gemini):
@@ -92,7 +92,7 @@ def test_generate_json_list_invalid_or_empty_response(gemini, text):
     ],
 )
 def test_gemini_errors_and_rate_limit_map_to_unavailable(gemini, error):
-    # RNF14: rate limit is treated as AI service unavailability.
+    # RNF14: o limite de requisições é tratado como indisponibilidade do serviço de IA.
     gemini.error = error
     with pytest.raises(ai.GeminiUnavailableError):
         ai._generate_json_list("prompt")
@@ -107,7 +107,7 @@ def test_prompt_helpers_send_input_and_return_items(gemini, function):
     assert "conteúdo de entrada" in gemini.calls[0]["contents"]
 
 
-# --- source search ----------------------------------------------------------
+# --- busca de fontes --------------------------------------------------------
 
 
 def test_search_sources_without_grounding_returns_empty(gemini):
@@ -149,7 +149,7 @@ def test_search_sources_error_is_unavailable(gemini):
         ai.search_sources("claim")
 
 
-# --- claim review (UC11) ----------------------------------------------------
+# --- análise da afirmação (UC11) --------------------------------------------
 
 EVIDENCES = [{"id": "e1", "source_id": "s1", "description": "desc", "excerpt": None}]
 SOURCES = [{"id": "s1", "title": "Fonte", "url": "https://s1", "content": "c"}]
@@ -210,7 +210,7 @@ def test_review_keeps_only_items_citing_known_context(review_response):
     ],
 )
 def test_review_drops_verdicts(review_response, text):
-    # RN11: no true/false verdict may be returned.
+    # RN11: nenhum veredito de verdadeiro/falso pode ser retornado.
     review_response({"gaps": [item(text, evidence_id="e1")]})
     assert ai.review_claim("claim", EVIDENCES, SOURCES)["gaps"] == []
 
@@ -245,7 +245,7 @@ def test_review_prompt_has_context_ids_and_truncated_content(review_response):
     prompt = captured["prompt"]
     assert "texto da afirmação" in prompt
     assert "evidence_id=e1" in prompt and "source_id=s1" in prompt
-    # RNF13: source content is truncated instead of failing.
+    # RNF13: o conteúdo da fonte é truncado em vez de causar falha.
     assert "x" * ai.MAX_SOURCE_CONTENT_CHARS in prompt
     assert "x" * (ai.MAX_SOURCE_CONTENT_CHARS + 1) not in prompt
     assert set(captured["schema"]["properties"]) == set(ai.REVIEW_CATEGORIES)

@@ -17,7 +17,9 @@ def register_sources(
 ):
     for src in data.sources:
         if not src.url.strip() or not src.title.strip():
-            raise HTTPException(status_code=422, detail="url and title cannot be empty")
+            raise HTTPException(
+                status_code=422, detail="url e title não podem estar vazios"
+            )
 
     conn = connect_db()
     cursor = conn.cursor()
@@ -28,11 +30,11 @@ def register_sources(
     if not result:
         cursor.close()
         conn.close()
-        raise HTTPException(status_code=404, detail="Investigation not found")
+        raise HTTPException(status_code=404, detail="Investigação não encontrada")
     if str(result[0]) != user_id:
         cursor.close()
         conn.close()
-        raise HTTPException(status_code=403, detail="Access denied")
+        raise HTTPException(status_code=403, detail="Acesso negado")
 
     created = []
     for src in data.sources:
@@ -80,11 +82,11 @@ def list_sources(
     if not result:
         cursor.close()
         conn.close()
-        raise HTTPException(status_code=404, detail="Investigation not found")
+        raise HTTPException(status_code=404, detail="Investigação não encontrada")
     if str(result[0]) != user_id:
         cursor.close()
         conn.close()
-        raise HTTPException(status_code=403, detail="Access denied")
+        raise HTTPException(status_code=403, detail="Acesso negado")
 
     cursor.execute(
         "SELECT id, investigation_id, url, title, content, type, accessed_at FROM sources WHERE investigation_id = %s",

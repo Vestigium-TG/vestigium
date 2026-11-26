@@ -47,7 +47,8 @@ def register_evidence(
 ):
     if not data.description.strip() and not (data.excerpt or "").strip():
         raise HTTPException(
-            status_code=422, detail="excerpt and description cannot both be empty"
+            status_code=422,
+            detail="excerpt e description não podem estar ambos vazios",
         )
     conn = connect_db()
     cursor = conn.cursor()
@@ -59,7 +60,8 @@ def register_evidence(
         )
         if not cursor.fetchone():
             raise HTTPException(
-                status_code=404, detail="Source not found in this investigation"
+                status_code=404,
+                detail="Fonte não encontrada nesta investigação",
             )
 
         now = current_timestamp()
@@ -103,7 +105,7 @@ def delete_evidence(
         )
         result = cursor.fetchone()
         if not result:
-            raise HTTPException(status_code=404, detail="Evidence not found")
+            raise HTTPException(status_code=404, detail="Evidência não encontrada")
         get_claim_with_ownership(cursor, result[0], user_id)
 
         cursor.execute("DELETE FROM evidences WHERE id = %s", (str(evidence_id),))

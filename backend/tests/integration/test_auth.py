@@ -21,7 +21,7 @@ def test_register_creates_user_with_hashed_password(client, db, new_email):
 
     db.execute("SELECT password_hash FROM users WHERE email = %s", (email,))
     password_hash = db.fetchone()[0]
-    # RNF03: stored as a bcrypt hash, never in plain text.
+    # RNF03: armazenado como hash bcrypt, nunca em texto simples.
     assert password_hash != "senha123" and password_hash.startswith("$2")
 
 

@@ -34,7 +34,7 @@ def register(data: RegisterRequest):
         conn.rollback()
         cursor.close()
         conn.close()
-        raise HTTPException(status_code=409, detail="Email already registered")
+        raise HTTPException(status_code=409, detail="E-mail já cadastrado")
 
     cursor.close()
     conn.close()
@@ -56,11 +56,11 @@ def login(data: LoginRequest):
     conn.close()
 
     if result is None:
-        raise HTTPException(status_code=401, detail="Invalid email or password")
+        raise HTTPException(status_code=401, detail="E-mail ou senha inválidos")
 
     user_id, password_hash = result
     if not bcrypt.checkpw(data.password.encode("utf-8"), password_hash.encode("utf-8")):
-        raise HTTPException(status_code=401, detail="Invalid email or password")
+        raise HTTPException(status_code=401, detail="E-mail ou senha inválidos")
 
     token = secrets.token_hex(32)
     TOKENS[token] = str(user_id)
@@ -82,7 +82,7 @@ def me(user_id: str = Depends(get_current_user_id)):
     conn.close()
 
     if result is None:
-        raise HTTPException(status_code=403, detail="Invalid token")
+        raise HTTPException(status_code=403, detail="Reinicie a sessão")
 
     return {
         "id": str(result[0]),

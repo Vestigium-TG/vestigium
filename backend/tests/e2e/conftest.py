@@ -17,7 +17,7 @@ def _gemini_api_key() -> str | None:
     key = os.getenv("GEMINI_API_KEY") or dotenv_values(REPO_ROOT / ".env").get(
         "GEMINI_API_KEY"
     )
-    # "chave" is the placeholder from .env.example.
+    # "chave" é o valor de exemplo do .env.example.
     return key if key and key != "chave" else None
 
 

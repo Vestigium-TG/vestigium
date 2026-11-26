@@ -1,4 +1,4 @@
-// Frontend routes. Keep them aligned with the backend entity names.
+// Rotas do frontend. Mantenha-as alinhadas aos nomes das entidades do backend.
 export const ROUTES = {
 	login: "/login",
 	register: "/register",

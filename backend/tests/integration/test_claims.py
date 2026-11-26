@@ -12,7 +12,7 @@ AI_ERRORS = [
 ]
 
 
-# --- UC04: identify claims --------------------------------------------------
+# --- UC04: identificar afirmações -------------------------------------------
 
 
 def test_identify_claims_persists_ai_claims(client, auth, fake_ai, investigation):
@@ -44,7 +44,7 @@ def test_identify_claims_ownership(client, auth, other_auth, investigation):
     assert client.post(missing, headers=auth).status_code == 404
 
 
-# --- UC06: guiding questions ------------------------------------------------
+# --- UC06: perguntas orientadoras -------------------------------------------
 
 
 def test_generate_and_list_questions(client, auth, fake_ai, claim):
@@ -80,7 +80,7 @@ def test_generate_questions_ai_errors_allow_retry(
     assert client.post(path, headers=auth).status_code == 200
 
 
-# --- UC05: investigate claim ------------------------------------------------
+# --- UC05: investigar afirmação ---------------------------------------------
 
 
 def test_investigate_returns_claim_with_questions(client, auth, fake_ai, claim):
@@ -99,7 +99,7 @@ def test_investigate_ai_errors(client, auth, fake_ai, claim, error, status):
     assert client.post(f"/claims/{claim['id']}/investigate", headers=auth).status_code == status
 
 
-# --- UC07: search queries and search ----------------------------------------
+# --- UC07: sugestões de pesquisa e busca ------------------------------------
 
 
 def test_search_queries_are_returned(client, auth, fake_ai, claim):
@@ -118,7 +118,7 @@ def test_search_queries_ai_errors(client, auth, fake_ai, claim, error, status):
 def test_search_returns_candidates_without_persisting(
     client, auth, fake_ai, claim, investigation
 ):
-    # RN007: results are only suggestions until the user registers a source.
+    # RN007: os resultados são apenas sugestões até o usuário registrar uma fonte.
     response = client.post(f"/claims/{claim['id']}/search", headers=auth)
     assert response.status_code == 200
     assert response.json() == {"message": None, "results": fake_ai.search_results}
@@ -143,7 +143,7 @@ def test_search_unavailable(client, auth, fake_ai, claim):
     assert client.post(f"/claims/{claim['id']}/search", headers=auth).status_code == 503
 
 
-# --- ownership on every claim route -----------------------------------------
+# --- verificação de proprietário em todas as rotas da afirmação -------------
 
 CLAIM_ROUTES = [
     ("post", "questions"),

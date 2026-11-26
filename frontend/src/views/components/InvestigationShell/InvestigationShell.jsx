@@ -7,16 +7,16 @@ import Icon from "../Icon";
 import "../../pages/investigation/investigation.css";
 
 /**
- * Shared layout for investigation screens: top bar + sidebar + content + footer.
+ * Layout compartilhado das telas de investigação: barra superior + barra lateral + conteúdo + rodapé.
  *
  * Props
- * - title / label: title centered in the top bar (default label: "INVESTIGAÇÃO")
- * - investigations, selectedId, loading: sidebar data
- * - onSelect(id), onNew(): sidebar actions
- * - menuItems: [{ label, onClick, danger?, disabled? }] ("Sair" is automatic)
- * - topActions: extra node to the left of the menu button (e.g. "Salvar")
- * - footer: footer content (buttons)
- * - children: page content
+ * - title / label: título centralizado na barra superior (label padrão: "INVESTIGAÇÃO")
+ * - investigations, selectedId, loading: dados da barra lateral
+ * - onSelect(id), onNew(): ações da barra lateral
+ * - menuItems: [{ label, onClick, danger?, disabled? }] ("Sair" é automático)
+ * - topActions: nó extra à esquerda do botão de menu (ex.: "Salvar")
+ * - footer: conteúdo do rodapé (botões)
+ * - children: conteúdo da página
  */
 function InvestigationShell({
 	title,

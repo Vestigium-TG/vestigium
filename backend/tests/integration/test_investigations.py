@@ -62,7 +62,7 @@ def test_create_with_url_input_type(client, auth):
     [
         {"input_type": "video"},
         {"title": "   "},
-        {"original_content": ""},  # RN003: needs at least one content source
+        {"original_content": ""},  # RN003: precisa de ao menos uma fonte de conteúdo
         {"original_content": None},
     ],
 )
@@ -126,7 +126,7 @@ def test_patch_invalid_fields(client, auth, investigation, body):
 
 
 def test_delete_cascades_all_dependent_data(client, auth, db, investigation, source):
-    # RN014: no orphan rows after deleting an investigation.
+    # RN014: nenhuma linha órfã após excluir uma investigação.
     claim = client.post(f"/investigations/{investigation}/claims", headers=auth).json()[0]
     client.post(f"/claims/{claim['id']}/questions", headers=auth)
     client.post(

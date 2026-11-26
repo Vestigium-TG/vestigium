@@ -25,7 +25,7 @@ def test_register_and_list_evidences(client, auth, claim, source):
     assert created["excerpt"] == "trecho" and created["description"] == "descrição"
 
     listed = client.get(path, headers=auth).json()
-    # RN009: the source used by each evidence is exposed.
+    # RN009: a fonte usada por cada evidência é exposta.
     assert listed == [
         {
             "id": created["id"],
@@ -54,7 +54,7 @@ def test_excerpt_or_description_is_enough(client, auth, claim, source, fields):
 @pytest.mark.parametrize(
     "body",
     [
-        {"excerpt": "t", "description": "d"},  # missing source_id (RN008)
+        {"excerpt": "t", "description": "d"},  # falta source_id (RN008)
         {"source_id": "not-a-uuid", "description": "d"},
         {"source_id": "SOURCE"},
         {"source_id": "SOURCE", "excerpt": "  ", "description": ""},
@@ -110,5 +110,5 @@ def test_evidences_ownership(client, auth, other_auth, claim, source):
     assert client.delete(f"/evidences/{evidence['id']}", headers=other_auth).status_code == 403
     assert client.get(path, headers={"x-token": "x"}).status_code == 403
     assert client.get(f"/claims/{uuid.uuid4()}/evidences", headers=auth).status_code == 404
-    # The evidence survives the forbidden delete.
+    # A evidência permanece após a exclusão proibida.
     assert len(client.get(path, headers=auth).json()) == 1

@@ -30,7 +30,7 @@ def get_conclusion(
         conn.close()
 
     if result is None:
-        raise HTTPException(status_code=404, detail="Conclusion not found")
+        raise HTTPException(status_code=404, detail="Conclusão não encontrada")
     return {
         "id": str(result[0]),
         "investigation_id": str(result[1]),
@@ -47,7 +47,7 @@ def upsert_conclusion(
     user_id: str = Depends(get_current_user_id),
 ):
     if not data.text.strip():
-        raise HTTPException(status_code=422, detail="text cannot be empty")
+        raise HTTPException(status_code=422, detail="text não pode estar vazio")
 
     conn = connect_db()
     cursor = conn.cursor()
@@ -65,7 +65,7 @@ def upsert_conclusion(
         if not cursor.fetchone():
             raise HTTPException(
                 status_code=422,
-                detail="At least one reflection must be registered before concluding",
+                detail="Registre ao menos uma reflexão antes de concluir",
             )
 
         now = current_timestamp()

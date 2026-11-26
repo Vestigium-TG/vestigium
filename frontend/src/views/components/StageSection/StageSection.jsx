@@ -2,12 +2,12 @@ import { SparkIcon } from "../Icon";
 import "./StageSection.css";
 
 /**
- * Section for one investigation stage (title + content).
+ * Seção de uma etapa da investigação (título + conteúdo).
  *
- * Without `children`, it shows a reserved card ("Em breve") — just pass
- * `children` when the stage is implemented.
+ * Sem `children`, exibe um cartão reservado ("Em breve") — passe `children`
+ * quando a etapa estiver implementada.
  *
- * Props: id? (anchor), title, badge?, ai? (AI icon), useCase? (informational),
+ * Props: id? (âncora), title, badge?, ai? (ícone de IA), useCase? (informativo),
  * description?, children
  */
 function StageSection({

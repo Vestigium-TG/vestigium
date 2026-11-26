@@ -15,8 +15,8 @@ import SelectedSources from "./SelectedSources";
 import SourceSearch from "./SourceSearch";
 import "./claim.css";
 
-// Stages of a claim investigation. Feeds the sections and the side index.
-// When implementing each use case, pass its content as SecaoEtapa `children`.
+// Etapas da investigação de uma afirmação. Alimentam as seções e o índice lateral.
+// Ao implementar cada caso de uso, passe seu conteúdo como `children` de SecaoEtapa.
 const STAGES = [
 	{
 		id: "questions",
@@ -48,7 +48,7 @@ const STAGES = [
 	},
 	{
 		id: "reflection",
-		title: "Sua reflexão",
+		title: "Suas reflexões",
 		useCase: "UC11",
 		description:
 			"Escreva sua análise a partir das evidências reunidas.",
@@ -64,8 +64,8 @@ const STAGES = [
 	},
 ];
 
-// UC07 — Investigate Claim
-// Step 1: presents the claim, its context and navigation between claims.
+// UC07 — Investigar afirmação
+// Etapa 1: apresenta a afirmação, seu contexto e a navegação entre afirmações.
 function ClaimView() {
 	const {
 		investigationId,
@@ -123,9 +123,9 @@ function ClaimView() {
 		analyze: analyzeClaim,
 	} = useClaimReviewController(claim?.id);
 
-	// UC08: GuidingQuestions uses claimModel questions endpoints.
-	// UC09: SourceSearch uses claimModel search endpoints; useSourcesController loads/registers sources.
-	// Content for each stage. A stage without content (undefined) shows the "Em breve" card.
+	// UC08: GuidingQuestions usa os endpoints de perguntas de claimModel.
+	// UC09: SourceSearch usa os endpoints de pesquisa de claimModel; useSourcesController carrega/registra fontes.
+	// Conteúdo de cada etapa. Uma etapa sem conteúdo (undefined) mostra o cartão "Em breve".
 	function contentForStage(stageId) {
 		if (!claim) {
 			return undefined;
@@ -246,7 +246,7 @@ function ClaimView() {
 			}
 		>
 			<div className="claim-main">
-				{/* Navigation: always visible at the top of the page */}
+				{/* Navegação: sempre visível no topo da página */}
 				<nav className="claim-nav" aria-label="Navegação da afirmação">
 					<button
 						type="button"
@@ -375,7 +375,7 @@ function ClaimView() {
 							))}
 						</div>
 
-						{/* Stage index: shortcuts to the page sections */}
+						{/* Índice de etapas: atalhos para as seções da página */}
 						<aside className="claim-sidebar">
 							<h2 className="claim-sidebar-title">ETAPAS</h2>
 							<ol className="claim-stages">

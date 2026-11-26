@@ -15,7 +15,7 @@ INITIAL_STATUS = "in_progress"
 def validate_input_type(input_type: str) -> None:
     if input_type not in VALID_INPUT_TYPES:
         raise HTTPException(
-            status_code=422, detail="input_type must be 'url' or 'text'"
+            status_code=422, detail="input_type deve ser 'url' ou 'text'"
         )
 
 
@@ -25,7 +25,7 @@ def create_investigation(
 ):
     if not data.title.strip() or not data.original_content.strip():
         raise HTTPException(
-            status_code=422, detail="title and original_content cannot be empty"
+            status_code=422, detail="title e original_content não podem estar vazios"
         )
     validate_input_type(data.input_type)
 
@@ -144,9 +144,9 @@ def get_investigation(
     conn.close()
 
     if result is None:
-        raise HTTPException(status_code=404, detail="Investigation not found")
+        raise HTTPException(status_code=404, detail="Investigação não encontrada")
     if str(result[1]) != user_id:
-        raise HTTPException(status_code=403, detail="Access denied")
+        raise HTTPException(status_code=403, detail="Acesso negado")
 
     return {
         "id": str(result[0]),
@@ -172,7 +172,9 @@ def update_investigation(
     for field_name in ("title", "original_content"):
         value = getattr(data, field_name)
         if value is not None and not value.strip():
-            raise HTTPException(status_code=422, detail=f"{field_name} cannot be empty")
+            raise HTTPException(
+                status_code=422, detail=f"{field_name} não pode estar vazio"
+            )
     conn = connect_db()
     cursor = conn.cursor()
     cursor.execute(
@@ -182,11 +184,11 @@ def update_investigation(
     if not result:
         cursor.close()
         conn.close()
-        raise HTTPException(status_code=404, detail="Investigation not found")
+        raise HTTPException(status_code=404, detail="Investigação não encontrada")
     if str(result[0]) != user_id:
         cursor.close()
         conn.close()
-        raise HTTPException(status_code=403, detail="Access denied")
+        raise HTTPException(status_code=403, detail="Acesso negado")
 
     fields = {
         k: v for k, v in data.model_dump(exclude_unset=True).items() if v is not None
@@ -216,11 +218,11 @@ def delete_investigation(
     if not result:
         cursor.close()
         conn.close()
-        raise HTTPException(status_code=404, detail="Investigation not found")
+        raise HTTPException(status_code=404, detail="Investigação não encontrada")
     if str(result[0]) != user_id:
         cursor.close()
         conn.close()
-        raise HTTPException(status_code=403, detail="Access denied")
+        raise HTTPException(status_code=403, detail="Acesso negado")
 
     inv_id = str(investigation_id)
     for table in ["evidences", "questions", "reflections"]:

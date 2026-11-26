@@ -14,16 +14,16 @@ function messageFromError(error) {
 	return detail || "Não foi possível obter as perguntas orientadoras.";
 }
 
-// UC08 — Generate guiding questions.
-// Lists the saved questions; if there are none, generates them on first open.
-// Use `key={claimId}` in the parent to reset state when changing claims.
+// UC08 — Gerar perguntas orientadoras.
+// Lista as perguntas salvas; se não houver nenhuma, gera-as na primeira abertura.
+// Use `key={claimId}` no componente pai para redefinir o estado ao trocar de afirmação.
 export default function useQuestionsController(claimId) {
 	const [questions, setQuestions] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [generating, setGenerating] = useState(false);
 	const [error, setError] = useState("");
 
-	// Avoid generating twice (the backend persists every generation).
+	// Evita gerar duas vezes (o backend persiste cada geração).
 	const generatedFor = useRef(null);
 
 	const generate = useCallback(async () => {

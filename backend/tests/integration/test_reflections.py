@@ -51,7 +51,7 @@ def test_reflections_ownership(client, auth, other_auth, claim):
     assert len(client.get(path, headers=auth).json()) == 1
 
 
-# --- review (UC11) ----------------------------------------------------------
+# --- análise (UC11) ---------------------------------------------------------
 
 
 @pytest.fixture
@@ -91,7 +91,7 @@ def test_review_sends_context_and_returns_analysis(
     assert sources == [
         {"id": source["id"], "title": "Fonte", "url": "https://fonte.example", "content": None}
     ]
-    # The review is not persisted anywhere.
+    # A análise não é persistida em nenhum lugar.
     db.execute("SELECT COUNT(*) FROM reflections")
     assert db.fetchone()[0] == reflections_before
 
