@@ -232,7 +232,7 @@ Os testes são manuais: com a aplicação no ar (seção 4), as contas da seçã
 
 | Recurso | Link |
 | --- | --- |
-| Vídeo de apresentação | *a informar* |
+| Vídeo de apresentação | https://www.youtube.com/watch?v=KT1559NFsbA |
 | Protótipo no Figma | https://www.figma.com/design/XeXxCkyd4lYIh6wo46IWer/Untitled?node-id=62-216 |
 | Repositório do projeto | https://github.com/Vestigium-TG/vestigium |
 | Acesso local | http://localhost:8080 |
