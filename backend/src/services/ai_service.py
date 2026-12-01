@@ -5,7 +5,7 @@ import re
 from google import genai
 from google.genai import errors as genai_errors
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.8-flash"
 
 # Limita o conteúdo de cada fonte no prompt da análise para que páginas grandes
 # não excedam o limite de tokens (RNF13).
